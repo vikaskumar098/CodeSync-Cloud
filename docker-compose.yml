@@ -1,0 +1,45 @@
+# Local multi-service development topology.
+# SECURITY NOTE: The main `app` service has NO Docker socket mount and NO host execution privileges.
+# The `executor` service is isolated on an internal-only bridge network.
+# In production, run the execution worker on dedicated isolated sandbox hosts (Firecracker/gVisor/VM pool).
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+      - EXECUTOR_URL=http://executor:4000
+      - EXECUTOR_TOKEN=${EXECUTOR_TOKEN:-local-dev-executor-token}
+    depends_on:
+      - executor
+    networks:
+      - public
+      - internal
+
+  executor:
+    build:
+      context: ./executor
+      dockerfile: Dockerfile
+    environment:
+      - EXECUTOR_HOST=0.0.0.0
+      - EXECUTOR_PORT=4000
+      - EXECUTOR_TOKEN=${EXECUTOR_TOKEN:-local-dev-executor-token}
+      - MAX_CONCURRENT_EXECUTIONS=4
+    # NOTE: Do NOT deploy docker.sock mounts into multi-tenant production app workloads.
+    # For local single-developer Docker testing only, the executor needs Docker access to spawn
+    # hardened --network=none --read-only --user 65534:65534 --cap-drop=ALL sandbox containers.
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - internal
+
+networks:
+  public:
+  internal:
+    internal: true

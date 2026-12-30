@@ -1,376 +1,518 @@
 <div align="center">
 
-# ⚡ CodeSync-Cloud
+<!-- Custom Animated Graphite + Purple + Emerald Banner -->
+<img src="docs/assets/codesync-banner.svg" alt="CodeSync-Cloud Version 2.0 Banner" width="100%" />
 
-### **Version 2.0**
+<br /><br />
 
-**"Code Together. Build Together. Ship Together."**
+<!-- Animated Typing Headline -->
+<a href="https://github.com/vikaskumar098/CodeSync-Cloud">
+  <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=28&duration=2600&pause=900&color=9B6DFF&center=true&vCenter=true&repeat=true&width=760&height=48&lines=Code+Together.;Collaborate+in+Real-Time.;Build+Something+Extraordinary.;Welcome+to+CodeSync-Cloud." alt="Typing SVG Headline" />
+</a>
 
-A real-time, password-protected collaborative cloud IDE featuring conflict-free `Y.Text` editing, live named cursors, audio-only WebRTC voice chat, and isolated multi-language Docker code execution.
+### **One Workspace. Multiple Developers. Infinite Possibilities.**
 
-![Version](https://img.shields.io/badge/version-2.0.0-6041D8?style=for-the-badge)
-![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-8-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![Yjs](https://img.shields.io/badge/Yjs-CRDT-9B6DFF?style=for-the-badge)
-![Monaco](https://img.shields.io/badge/Monaco-Editor-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Sandboxes-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![WebRTC](https://img.shields.io/badge/WebRTC-Audio--Only-22C58B?style=for-the-badge)
+<p>
+  <a href="https://github.com/vikaskumar098/CodeSync-Cloud/releases/tag/v2.0.0">
+    <img src="https://img.shields.io/badge/Version-2.0.0-6041D8?style=for-the-badge&logo=semanticrelease&logoColor=white" alt="Version 2.0.0" />
+  </a>
+  <a href="https://github.com/vikaskumar098/CodeSync-Cloud">
+    <img src="https://img.shields.io/badge/GitHub-CodeSync--Cloud-11151E?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repository" />
+  </a>
+  <img src="https://img.shields.io/badge/Sandboxes-7%20Languages-22C58B?style=for-the-badge&logo=docker&logoColor=white" alt="7 Isolated Languages" />
+  <img src="https://img.shields.io/badge/Tests-30%20Passing-22C58B?style=for-the-badge&logo=checkmarx&logoColor=white" alt="30 Tests Passing" />
+</p>
 
-[**View Repository**](https://github.com/vikaskumar098/CodeSync-Cloud) · [**System Architecture**](docs/architecture/system-architecture.md) · [**Installation Guide**](docs/guides/installation.md) · [**Security Audit**](SECURITY_AUDIT.md) · [**Changelog**](CHANGELOG.md)
+<!-- Prominent Navigation Badges -->
+<p>
+  <a href="#-application-showcase">
+    <img src="https://img.shields.io/badge/Explore%20Project-%E2%86%92-6041D8?style=for-the-badge" alt="Explore Project" />
+  </a>
+  &nbsp;
+  <a href="#-local-installation">
+    <img src="https://img.shields.io/badge/Get%20Started-%E2%86%97-22C58B?style=for-the-badge&logoColor=08120F" alt="Get Started" />
+  </a>
+  &nbsp;
+  <a href="docs/architecture/system-architecture.md">
+    <img src="https://img.shields.io/badge/Architecture-Docs-1E2433?style=for-the-badge" alt="Architecture Docs" />
+  </a>
+  &nbsp;
+  <a href="SECURITY_AUDIT.md">
+    <img src="https://img.shields.io/badge/Security-Audit-1E2433?style=for-the-badge" alt="Security Audit" />
+  </a>
+</p>
 
-</div>
+<br />
 
----
-
-## 02. Project Overview
-
-**CodeSync-Cloud** is a browser-based collaborative development platform that lets developers create **private, password-protected coding rooms**, edit shared files simultaneously without merge conflicts, track live collaborator cursors and selections, talk over integrated audio-only voice chat, and execute code across **7 languages** inside isolated non-root Docker containers.
-
-**Problem It Solves:** Setting up identical local toolchains, pasting snippets into chat apps, and running untrusted shared code on developer machines slows down pair programming, interviews, and remote study sessions. CodeSync-Cloud replaces that friction with one shareable room protected by server-side password verification and ephemeral sandbox isolation.
-
----
-
-## 03. Project Purpose
-
-CodeSync-Cloud was built to make collaborative engineering feel immediate and safe:
-
-- **Remote Developer Collaboration:** Bring teammates into one live workspace from any browser with zero IDE installation.
-- **Real-Time Programming:** Character-level CRDT synchronization keeps concurrent edits deterministic and conflict-free.
-- **Shared Coding Environments:** Execute JavaScript, TypeScript, Python, Java, C, C++, and Go inside uniform, resource-capped containers.
-- **Team Productivity:** Keep code, team chat, active presence, diagnostics, and audio voice communication side by side.
-- **Accessible Cloud Development:** Designed to run cleanly on a local Windows/macOS/Linux machine and scale toward AWS ECS Fargate.
-
----
-
-## 04. Project Objectives
-
-- Build a responsive, dual-theme collaborative cloud IDE powered by Monaco Editor.
-- Enable conflict-free real-time synchronization (`Y.Text`, `Y.Map`, `Y.Array`) with live named collaborator cursors.
-- Enforce **private, password-protected workspace access** across HTTP APIs, Yjs WebSockets, Voice signaling, and code execution.
-- Provide secure, isolated multi-language code execution with zero browser `eval()` and zero host Docker privileges on the main server.
-- Integrate audio-only WebRTC voice collaboration without requesting camera access.
-- Maintain honest, transparent engineering documentation separating implemented capabilities from planned roadmap items.
-
----
-
-## 05. Application Preview
-
-All screenshots below are captured directly from the live running CodeSync-Cloud v2.0 application (with MongoDB and Docker execution active).
-
-| Landing Page (Soft Lavender Glassmorphism & 3D Hero) | Launch Workspace (Private Password Creation) |
-| :---: | :---: |
-| ![Landing Page](docs/screenshots/01-landing-page.png) | ![Launch Workspace](docs/screenshots/02-launch-workspace.png) |
-| *Floating 3D workspace stage with Launch Workspace & Join Workspace CTAs.* | *Mandatory Workspace Name, Project Name, password strength meter & confirm validation.* |
-
-| Join Workspace Modal (Frosted Glass) | Authentication / Session Entry |
-| :---: | :---: |
-| ![Join Workspace](docs/screenshots/03-join-workspace.png) | ![Authentication](docs/screenshots/04-authentication.png) |
-| *Live workspace lookup, show/hide password toggle, and server-side verification.* | *Profile display-name entry with transparent `private-workspace-password` status.* |
-
-| Developer Studio Dashboard | Collaborative Code Editor (Graphite Dark) |
-| :---: | :---: |
-| ![Dashboard](docs/screenshots/05-dashboard.png) | ![Code Editor](docs/screenshots/06-code-editor.png) |
-| *Private workspace cards, live server room telemetry, Docker status & join by ID.* | *Monaco Editor with breadcrumb bar, status bar, multi-tab layout, and Run controls.* |
-
-| Multi-File Explorer & Tabs | Live Collaboration & Team Chat |
-| :---: | :---: |
-| ![File Explorer](docs/screenshots/07-file-explorer.png) | ![Live Collaboration](docs/screenshots/08-live-collaboration.png) |
-| *Atomic file creation, rename, delete, search filter, and language-aware tabs.* | *Two real users connected simultaneously with Yjs-synced room chat.* |
-
-| Multiplayer Named Cursors & Selection | Integrated Audio-Only Voice Chat |
-| :---: | :---: |
-| ![Multiplayer Cursors](docs/screenshots/09-multiplayer-cursors.png) | ![Voice Chat](docs/screenshots/10-voice-chat.png) |
-| *Live remote green cursor pill (`Rahul`), selection range, and Follow Cursor control.* | *Draggable, resizable, minimizable floating WebRTC audio panel (zero video/camera).* |
-
-| Real Docker Execution Output (4-Tab Terminal) | Ivory Light Theme |
-| :---: | :---: |
-| ![Terminal Output](docs/screenshots/11-terminal-output.png) | ![Ivory Light Theme](docs/screenshots/12-theme-switcher.png) |
-| *Real `exit 0` stdout from isolated Node.js 20 Docker container (`557ms`).* | *Dedicated `codesync-ivory-light` Monaco theme and warm ivory semantic palette.* |
-
-<div align="center">
-
-| Mobile Responsive Landing Page (`390×844`) |
-| :---: |
-| <img src="docs/screenshots/13-mobile-responsive.png" alt="Mobile Responsive" width="300" /> |
-| *Full-width stacked CTAs, collapsible navbar menu, and readable mobile layout.* |
+<p>
+  <sub>
+    <a href="#-project-introduction">Overview</a> ·
+    <a href="#-tech-stack">Tech Stack</a> ·
+    <a href="#-application-showcase">Screenshots</a> ·
+    <a href="#-feature-showcase">Features</a> ·
+    <a href="#-system-architecture">Architecture</a> ·
+    <a href="#-how-it-works">Workflow</a> ·
+    <a href="#-local-installation">Install</a> ·
+    <a href="#-version-20-changelog">v2.0 Release</a> ·
+    <a href="#-author">Author</a>
+  </sub>
+</p>
 
 </div>
 
 ---
 
-## 06. Key Features (Honest Implementation Inventory)
+## ✨ Project Introduction
 
-Status legend: **✅ Implemented** · **🟡 Partial / Transitional** · **🗓️ Planned**
+**CodeSync-Cloud** is a modern, browser-based collaborative cloud IDE built so engineering teams, students, and interviewers can open one shared, **password-protected coding room** and build together immediately—with zero local toolchain setup.
 
-### A. Workspace Management
-- **✅ Private Workspace Creation:** Mandatory Workspace Name, Project Name, Password, and Confirm Password with unique generated Room IDs (`<slug>-<hex>`).
-- **✅ Post-Creation Invitation Modal:** One-click copy for Room ID and invite link (`/room/<roomId>?invite=<code>` — **never** includes the password).
-- **✅ Owner Security Controls (`Lock` tab):** View owner/online/offline members, reset password, regenerate invite link, remove collaborators, and close workspaces.
-- **✅ Persistent Workspace Records:** Saved in MongoDB (`codesync.workspaces` with unique index `roomId_1`) with automatic in-memory fallback when MongoDB is unreachable.
-
-### B. Authentication & Security
-- **✅ Password-Protected Rooms:** `crypto.scrypt` (`N=16384, r=8, p=1, keylen=64`) + random 16-byte salt + `crypto.timingSafeEqual`.
-- **✅ Brute-Force Lockout:** Sliding-window limit (`5` failed password attempts / `15 min` per `IP:roomId`, `429` + `Retry-After`).
-- **✅ Signed Short-Lived Room Tokens:** HMAC-SHA256 (`2h` TTL) bound to `roomId`, `userId`, `username`, `role`, and `tokenVersion`.
-- **✅ WebSocket & Execution Authorization:** Yjs WS, Voice WS, and `POST /api/execute` verify tokens before access (`401`/`403`/`404`). Password reset, member removal, and room close kick sockets immediately (`4001`).
-- **🗓️ Full User Accounts & OAuth:** Email/password registration and GitHub OAuth accounts are planned (profiles currently use persistent browser `userId`s).
-
-### C. Collaborative Code Editor
-- **✅ Monaco Editor:** Multi-tab bar, breadcrumb navigation, status bar (`Ln/Col`, UTF-8, language, WS state, active theme), keyboard shortcuts (`Ctrl+S`, `Ctrl+B`, ``Ctrl+` ``), configurable font size, word wrap, minimap, and line numbers.
-- **✅ Multi-File Explorer:** Flat validated create/rename/delete, live filename filter, cross-file project Search tab, and file download.
-- **🗓️ Nested Folders & ZIP Export:** Planned for a future release.
-
-### D. Real-Time Synchronization
-- **✅ Character-Level `Y.Text` CRDT:** Concurrent edits merge cleanly across multiple browsers inside isolated `y-websocket` rooms.
-- **✅ Atomic Transactions & Idle Eviction:** File operations wrap inside `ydoc.transact()`; idle rooms evict from RAM after `ROOM_IDLE_TTL_MS`.
-- **🗓️ Persistent Yjs Snapshot History:** Yjs document buffers currently live in RAM (MongoDB stores workspace metadata & credentials).
-
-### E. Live Cursor Presence
-- **✅ Named Remote Cursors & Selections:** Yjs Awareness renders unique color-coded carets, floating username pills, translucent selection ranges, and overview-ruler markers.
-- **✅ Follow Collaborator Mode:** Jump straight to a teammate's active file and cursor position from the `Room` tab.
-
-### F. Voice Collaboration
-- **✅ Audio-Only WebRTC Voice Chat:** Dedicated `/voice/<roomId>` signaling channel strictly requesting microphone audio (`video: false`, zero `<video>` tags), mute/unmute, Web Audio API speaking detection (VAD), auto-reconnect, cleanup on leave, and draggable/resizable/minimizable floating UI.
-- **ℹ️ Topology Note:** P2P mesh scales well up to `8` concurrent speakers (`MAX_VOICE_PEERS_PER_ROOM`); larger calls require an SFU (e.g., LiveKit).
-
-### G. Code Execution
-- **✅ Isolated Multi-Language Sandbox (`executor/`):** Executes **JavaScript**, **TypeScript**, **Python**, **Java**, **C**, **C++**, and **Go** inside disposable non-root Docker containers (`--network none`, `--read-only`, `--tmpfs /tmp`, `--cap-drop ALL`, `--security-opt no-new-privileges`, `UID 65534`, CPU/RAM/PID/timeout caps).
-- **✅ Main Server Isolation:** `backend/server.js` holds **no Docker socket** and proxies execution over internal HTTP with `X-Executor-Token` and rate limiting (`12` runs / `60s`).
-- **✅ Previously Verified:** 38/38 live Docker execution tests across all 7 languages (see [CODE_EXECUTION_ARCHITECTURE.md](CODE_EXECUTION_ARCHITECTURE.md)).
-
-### H. Terminal & Output
-- **✅ 4-Tab Integrated Panel:** `Terminal` (stdin + run history), `Output` (stdout, stderr, exit code, duration, executing user), `Problems` (clickable compiler/runtime error jump-to-line), and `Debug Console` (structured telemetry).
-- **🗓️ Interactive PTY Shell:** Full `xterm.js` container shell is planned (not yet implemented).
-
-### I. AI Development Assistance
-- **🟡 Context-Aware Prompt Builder:** Builds structured Explain / Debug / Refactor / Unit Tests prompts using the currently open file.
-- **🗓️ Live Backend AI Inference:** Zero frontend API keys; backend-proxied LLM responses are planned for Phase 6.
-
-### J. Theme Customization
-- **✅ Dual IDE Themes:** Instant switching with persistence between **Graphite Dark** (`codesync-emerald`) and **Ivory Light** (`codesync-ivory-light`).
-- **✅ Scoped Landing Aesthetic:** Soft Lavender Glassmorphism & Neumorphism + lazy-loaded Three.js 3D hero (`prefers-reduced-motion` aware).
-
----
-
-## 07. Technology Stack
-
-| Layer | Technologies Actually Used in This Repository |
+| Question | Answer |
 | :--- | :--- |
-| **Frontend** | React 19, Vite 7, Tailwind CSS 3, Framer Motion, GSAP, Three.js / React Three Fiber / Drei, Lucide React, `@fontsource/space-grotesk`, `@fontsource/inter` |
-| **Backend** | Node.js (ESM), Express 5, `ws`, `y-websocket` v1.5 (`bin/utils`), `helmet`, `cors` |
-| **Database** | MongoDB (`mongodb` driver v8, `codesync.workspaces` collection + unique `roomId_1` index; automatic in-memory fallback) |
-| **Real-Time Communication** | Yjs v13 (`Y.Text`, `Y.Map`, `Y.Array`, Awareness), `y-websocket` v3 (client), WebRTC audio-only P2P mesh (`voiceSignaling.js` + `voiceClient.js`) |
-| **Code Editor** | Monaco Editor (`@monaco-editor/react`), custom `remoteCursors.js` decorations |
-| **Sandboxed Execution** | Standalone Node HTTP worker (`executor/`) spawning Alpine/OpenJDK/Node/Go Docker containers |
-| **Containers & Local Ops** | Multi-stage hardened `Dockerfile` (non-root `USER node`, `/health` check), `docker-compose.yml` (`internal: true` network) |
-| **Target Cloud Deployment** | Amazon ECR, AWS ECS Fargate, Application Load Balancer *(target architecture documented — not yet deployed)* |
+| **What is CodeSync?** | A real-time multiplayer IDE pairing **Monaco Editor**, conflict-free **`Y.Text` CRDT sync**, **audio-only WebRTC voice chat**, and **isolated Docker code execution**. |
+| **Why was it developed?** | Traditional pair programming still falls back to screen-sharing blurry editors, pasting code into chat, and running untrusted snippets directly on laptops. |
+| **What problem does it solve?** | Eliminates merge conflicts, replaces unsafe browser `eval()` with non-root ephemeral containers, and locks every collaborative room behind server-verified passwords. |
+| **Who can use it?** | Remote software teams, technical interviewers, coding bootcamp cohorts, hackathon partners, and open-source contributors. |
+| **What makes it different?** | **Honest security boundaries:** main gateway holds zero Docker socket privileges, passwords never enter URLs, and unimplemented roadmap items are transparently labeled. |
 
 ---
 
-## 08. System Architecture
+## 🧰 Tech Stack
 
-```text
-Developer Browser (React 19 + Monaco Editor)
-  │
-  ├── REST API (JSON + Bearer room token) ──► Express 5 Backend (backend/server.js :3000)
-  │     ├── /api/workspaces/* (create, info, join, members, security)
-  │     ├── /api/execute & /api/execute/languages
-  │     └── /api/status, /health, /api/health
-  │
-  ├── WebSocket (Yjs CRDT + Cursors) ───────► ws /<roomId>?token=<hmac>
-  │     └── Verified before upgrade; Y.Text, Y.Map, Y.Array & Awareness
-  │
-  └── WebSocket (Voice Signaling) ──────────► ws /voice/<roomId>?token=<hmac>
-        └── Token-bound SDP/ICE relay; P2P audio only (video: false)
+<table>
+  <tr>
+    <th align="left" width="22%">Category</th>
+    <th align="left">Technologies Used in CodeSync-Cloud</th>
+  </tr>
+  <tr>
+    <td><strong>Frontend</strong></td>
+    <td>
+      <img src="https://skillicons.dev/icons?i=react,vite,tailwind,js,threejs&theme=dark" alt="Frontend Icons" height="36" /><br />
+      <sub>React 19 · Vite 7 · Tailwind CSS 3 · Three.js / React Three Fiber · Framer Motion · GSAP · Space Grotesk &amp; Inter</sub>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Backend</strong></td>
+    <td>
+      <img src="https://skillicons.dev/icons?i=nodejs,express&theme=dark" alt="Backend Icons" height="36" /><br />
+      <sub>Node.js (ESM) · Express 5 · <code>ws</code> · Helmet · CORS · <code>crypto.scrypt</code> &amp; HMAC-SHA256</sub>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Database</strong></td>
+    <td>
+      <img src="https://skillicons.dev/icons?i=mongodb&theme=dark" alt="Database Icons" height="36" /><br />
+      <sub>MongoDB 8 (<code>codesync.workspaces</code>, unique <code>roomId_1</code> index) with graceful in-memory fallback</sub>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Real-Time Collaboration</strong></td>
+    <td>
+      <img src="https://img.shields.io/badge/Yjs-Y.Text%20CRDT-9B6DFF?style=flat-square" alt="Yjs" />
+      <img src="https://img.shields.io/badge/y--websocket-Binary%20Sync-6041D8?style=flat-square" alt="y-websocket" />
+      <img src="https://img.shields.io/badge/WebRTC-Audio--Only%20Mesh-22C58B?style=flat-square" alt="WebRTC Audio" />
+      <img src="https://img.shields.io/badge/Monaco-Editor-007ACC?style=flat-square&logo=visual-studio-code&logoColor=white" alt="Monaco Editor" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Cloud &amp; DevOps</strong></td>
+    <td>
+      <img src="https://skillicons.dev/icons?i=docker&theme=dark" alt="Docker Icon" height="36" /><br />
+      <sub>Hardened Multi-Stage Dockerfile (non-root <code>USER node</code>) · Docker Compose internal network · 5 non-root runtime sandboxes<br />Target architecture (not yet deployed): AWS ECS Fargate · Amazon ECR · ALB</sub>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Development Tools</strong></td>
+    <td>
+      <img src="https://skillicons.dev/icons?i=git,github,vscode&theme=dark" alt="Dev Tools Icons" height="36" /><br />
+      <sub>Git · GitHub · ESLint 9 · Node built-in Test Runner (<code>node --test</code>)</sub>
+    </td>
+  </tr>
+</table>
 
-Express 5 Backend
-  │
-  ├── MongoDB (codesync.workspaces)
-  │     └── scrypt password hashes, ownerUserId, members[], revokedUserIds[], tokenVersion
-  │
-  └── Internal HTTP Proxy (X-Executor-Token) ► Executor Worker (executor/server.js :4000)
-        └── Ephemeral Docker sandboxes (no network, read-only rootfs, non-root UID 65534)
+---
+
+## 📸 Application Showcase
+
+> Every screenshot below was captured directly from the live running **CodeSync-Cloud v2.0.0** application with MongoDB and Docker sandboxes active—no mockups or generated UI images.
+
+### 01. Landing Page &nbsp;·&nbsp; 02. Launch Workspace
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/01-landing-page.png" alt="CodeSync-Cloud Landing Page" width="100%" /><br />
+      <sub><strong>01. Landing Page</strong> — Soft Lavender Glassmorphism, 3D floating workspace preview, and prominent <em>Launch Workspace</em> / <em>Join Workspace</em> CTAs.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/02-launch-workspace.png" alt="Launch Workspace Creation Modal" width="100%" /><br />
+      <sub><strong>02. Launch Workspace</strong> — Mandatory Workspace Name, Project Name, Password, Confirm Password, live strength meter, and show/hide toggles.</sub>
+    </td>
+  </tr>
+</table>
+
+### 03. Join Workspace &nbsp;·&nbsp; 04. Developer Dashboard
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/03-join-workspace.png" alt="Join Private Workspace Modal" width="100%" /><br />
+      <sub><strong>03. Join Workspace</strong> — Frosted glass modal with live workspace metadata lookup, password visibility toggle, and server-side <code>scrypt</code> verification.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/05-dashboard.png" alt="Developer Studio Dashboard" width="100%" /><br />
+      <sub><strong>04. Developer Dashboard</strong> — Saved private rooms, live <code>/api/status</code> room counter, Docker sandbox readiness, and quick Join by Room ID.</sub>
+    </td>
+  </tr>
+</table>
+
+### 05. Collaborative Code Editor &nbsp;·&nbsp; 06. Live Named Cursors
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/06-code-editor.png" alt="Graphite Dark Collaborative Code Editor" width="100%" /><br />
+      <sub><strong>05. Collaborative Code Editor</strong> — Graphite Dark Monaco IDE with breadcrumb navigation, status bar, multi-tab strip, and Run / Share / Voice controls.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/09-multiplayer-cursors.png" alt="Live Named Multiplayer Cursors" width="100%" /><br />
+      <sub><strong>06. Live Named Cursors</strong> — Two real connected developers showing Rahul's emerald cursor pill, live selection range, and <em>Follow Cursor</em> control.</sub>
+    </td>
+  </tr>
+</table>
+
+### 07. Voice Collaboration &nbsp;·&nbsp; 08. Terminal & Code Output
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/10-voice-chat.png" alt="Audio-Only WebRTC Voice Chat Panel" width="100%" /><br />
+      <sub><strong>07. Voice Collaboration</strong> — Draggable, resizable, minimizable floating WebRTC audio-only panel (strictly <code>video: false</code>, zero camera access).</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/11-terminal-output.png" alt="4-Tab Terminal and Real Docker Output" width="100%" /><br />
+      <sub><strong>08. Terminal &amp; Code Output</strong> — Real isolated Node.js 20 Docker container execution (<code>exit 0</code>, <code>557ms</code>) across Terminal, Output, Problems &amp; Debug Console.</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>➕ View 5 Additional Live Screenshots (Auth, Multi-File Explorer, Team Chat, Ivory Light &amp; Mobile)</strong></summary>
+<br />
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/04-authentication.png" alt="Session Authentication View" width="100%" /><br />
+      <sub><strong>Session Entry (<code>/login</code>)</strong> — Transparent <code>private-workspace-password</code> status banner.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/07-file-explorer.png" alt="Multi-File Explorer and Tabs" width="100%" /><br />
+      <sub><strong>Multi-File Explorer</strong> — Atomic create/rename/delete with <code>index.js</code>, <code>main.py</code>, <code>server.go</code> &amp; <code>utils.ts</code>.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/08-live-collaboration.png" alt="Real-Time Team Chat and Live Sync" width="100%" /><br />
+      <sub><strong>Live Team Chat</strong> — Synced room messaging alongside active named cursor presence.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/12-theme-switcher.png" alt="Ivory Light Theme IDE" width="100%" /><br />
+      <sub><strong>Ivory Light Theme</strong> — Dedicated <code>codesync-ivory-light</code> Monaco theme with warm ivory surfaces.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/13-mobile-responsive.png" alt="Mobile Responsive Landing Page" width="280" /><br />
+      <sub><strong>Mobile Responsive (<code>390×844</code>)</strong> — Full-width stacked hero actions and collapsible navigation.</sub>
+    </td>
+  </tr>
+</table>
+</details>
+
+---
+
+## 🧩 Feature Showcase
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🔐 Password-Protected Private Rooms</h4>
+      <img src="https://img.shields.io/badge/Status-Implemented-22C58B?style=flat-square" alt="Implemented" /><br />
+      Every workspace is <code>PRIVATE</code> with <code>scrypt</code> hashing, <code>timingSafeEqual</code>, brute-force lockout (<code>5 / 15 min</code>), HMAC tokens, owner <strong>Lock</strong> tab, and instant <code>4001</code> socket revocation.
+    </td>
+    <td width="50%" valign="top">
+      <h4>⚡ Real-Time <code>Y.Text</code> Synchronization</h4>
+      <img src="https://img.shields.io/badge/Status-Implemented-22C58B?style=flat-square" alt="Implemented" /><br />
+      Character-level CRDT editing over isolated <code>y-websocket</code> rooms merges concurrent edits without overwrites, backed by atomic <code>ydoc.transact()</code> file operations.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🎯 Live Named Cursors &amp; Selections</h4>
+      <img src="https://img.shields.io/badge/Status-Implemented-22C58B?style=flat-square" alt="Implemented" /><br />
+      Every collaborator gets a unique high-contrast caret, floating username pill, translucent selection range, overview-ruler indicator, and one-click <strong>Follow Cursor</strong> mode.
+    </td>
+    <td width="50%" valign="top">
+      <h4>🎙️ Integrated Audio-Only Voice Chat</h4>
+      <img src="https://img.shields.io/badge/Status-Implemented-22C58B?style=flat-square" alt="Implemented" /><br />
+      Dedicated <code>/voice/&lt;roomId&gt;</code> signaling, mute/unmute, Web Audio speaking rings (VAD), token-bound identity, auto-reconnect, and floating drag/resize UI. <em>Mesh scales up to 8 peers.</em>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🐳 Isolated 7-Language Code Execution</h4>
+      <img src="https://img.shields.io/badge/Status-Implemented-22C58B?style=flat-square" alt="Implemented" /><br />
+      Dedicated <code>executor/</code> worker runs <strong>JS, TS, Python, Java, C, C++ &amp; Go</strong> inside <code>--network none --read-only --cap-drop ALL --user 65534</code> containers with hard CPU/RAM/timeout caps.
+    </td>
+    <td width="50%" valign="top">
+      <h4>🖥️ Monaco IDE &amp; 4-Tab Terminal</h4>
+      <img src="https://img.shields.io/badge/Status-Implemented-22C58B?style=flat-square" alt="Implemented" /><br />
+      Multi-tab editor, breadcrumb bar, status bar, cross-file Search, keyboard shortcuts, and <strong>Terminal / Output / Problems (jump-to-line) / Debug Console</strong> tabs. <em>(No PTY shell yet.)</em>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🎨 Dual Theme Customization</h4>
+      <img src="https://img.shields.io/badge/Status-Implemented-22C58B?style=flat-square" alt="Implemented" /><br />
+      Instant, persisted switching between <strong>Graphite Dark</strong> (<code>codesync-emerald</code>) and <strong>Ivory Light</strong> (<code>codesync-ivory-light</code>) without page reload.
+    </td>
+    <td width="50%" valign="top">
+      <h4>🤖 AI Assistance (Prompt Builder)</h4>
+      <img src="https://img.shields.io/badge/Status-Partial%20%2F%20Phase%206-F5B749?style=flat-square" alt="Partial" /><br />
+      Context-aware Explain / Debug / Refactor / Unit Tests prompt builder reading your open file. Live backend-proxied LLM inference (zero browser keys) is planned for Phase 6.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TB
+  subgraph Clients["Developer Browsers"]
+    A["Developer A\nReact 19 + Monaco"]
+    B["Developer B\nReact 19 + Monaco"]
+  end
+
+  subgraph Gateway["Backend Services (backend/server.js :3000)"]
+    AUTH["Workspace Auth & Security\nscrypt · HMAC Tokens · Rate Limit"]
+    YJS["Yjs WebSocket Gateway\n/<roomId>?token="]
+    VOICE["WebRTC Voice Signaling\n/voice/<roomId>?token="]
+    PROXY["Execution Proxy\nPOST /api/execute"]
+  end
+
+  subgraph Data["Persistence & Sandboxes"]
+    DB[("MongoDB 8\ncodesync.workspaces")]
+    DOC[("Shared Y.Doc\nY.Text · Files · Chat")]
+    EXEC["Isolated Executor (:4000)\n7 Docker Sandboxes\n--network none · UID 65534"]
+  end
+
+  A <-->|"REST + WS"| Gateway
+  B <-->|"REST + WS"| Gateway
+  A <-.->|"P2P Audio Only (video: false)"| B
+
+  AUTH --> DB
+  YJS <--> DOC
+  VOICE -.->|"SDP / ICE Relay"| A
+  VOICE -.->|"SDP / ICE Relay"| B
+  PROXY -->|"X-Executor-Token"| EXEC
 ```
 
-Full architectural details: [docs/architecture/system-architecture.md](docs/architecture/system-architecture.md) · [CODE_EXECUTION_ARCHITECTURE.md](CODE_EXECUTION_ARCHITECTURE.md)
+> Deep-dive documentation: [docs/architecture/system-architecture.md](docs/architecture/system-architecture.md) · [CODE_EXECUTION_ARCHITECTURE.md](CODE_EXECUTION_ARCHITECTURE.md)
 
 ---
 
-## 09. Project Workflow
+## 🔄 How It Works
 
-1. **Enter Studio:** Visitor lands on `/` (with optional `/login` display-name entry).
-2. **Launch Workspace:** Clicking **Launch Workspace →** opens the creation modal (`/dashboard?action=create`) requiring Workspace Name, Project Name, Password, and Confirm Password.
-3. **Private Room Provisioning:** Backend generates a unique Room ID, hashes the password with `scrypt`, saves the `PRIVATE` document in MongoDB, issues a signed owner token, and redirects the owner into the editor with the Invitation Modal.
-4. **Share Invitation:** Owner copies the Room ID or invite link (`/room/<roomId>?invite=<code>` — password never in URL) and sends the password separately.
-5. **Join Workspace:** Teammate clicks **Join Workspace ↗** on `/` (or opens the invite link), enters Room ID + Password, and submits.
-6. **Server Authorization:** Backend checks lockout, closed/revoked state, invite version, and password hash (`timingSafeEqual`), then issues a signed room token.
-7. **Collaborate:** Browser connects to Yjs WS (`/<roomId>?token=`), Voice WS (`/voice/<roomId>?token=`), and Docker execution (`/api/execute` with `Bearer` token).
-8. **Revoke / Rotate:** Owner can reset the password, regenerate the invite link, remove collaborators, or close the room from the **Lock** tab — immediately disconnecting unauthorized sessions with close code `4001`.
+```mermaid
+flowchart LR
+  L["Landing Page (/)"]
+  LW["Launch Workspace →"]
+  CR["Create Private Room\nName · Project · Password"]
+  SR["Share Room ID & Link\n(Password Never in URL)"]
+  JW["Join Workspace ↗"]
+  EC["Enter Credentials\nRoom ID + Password"]
+  VER["Server Verification\nscrypt + HMAC Token"]
+  IDE["Collaborative Editor\nY.Text · Cursors · Voice · Run"]
+
+  L --> LW --> CR --> SR --> IDE
+  L --> JW --> EC --> VER --> IDE
+```
 
 ---
 
-## 10. Local Installation Guide
-
-See [docs/guides/installation.md](docs/guides/installation.md) for complete setup and troubleshooting.
+## 🚀 Local Installation
 
 ### Prerequisites
-- **Git**, **Node.js 20+**, **npm 10+**
-- **MongoDB 6+** *(optional — falls back cleanly to in-memory store if offline)*
+- **Git** 2.x+, **Node.js** 20+, **npm** 10+
+- **MongoDB** 6+ *(recommended — safely falls back to in-memory storage if offline)*
 - **Docker Desktop** *(optional — required only for live code execution)*
 
-### Clone & Install
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/vikaskumar098/CodeSync-Cloud.git
 cd CodeSync-Cloud
+```
 
-# Install backend dependencies
+### 2. Install Dependencies
+
+```bash
+# Backend (Express 5, ws, y-websocket, mongodb, helmet, cors)
 cd backend && npm ci
 
-# Install frontend dependencies
+# Frontend (React 19, Vite 7, Monaco, Yjs, Three.js, Framer Motion)
 cd ../frontend && npm ci
 ```
 
-### Environment Variables
+### 3. Configure Environment Variables
 
-Configure values using [`.env.example`](.env.example) and [`executor/.env.example`](executor/.env.example). Never commit `.env` files or secrets.
+Use [`.env.example`](.env.example) (root/backend) and [`executor/.env.example`](executor/.env.example) (sandbox worker). **Never commit `.env` files.**
 
-### Build Sandbox Images (Windows PowerShell — Optional)
+```text
+PORT=3000
+ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000
+MONGODB_URI=mongodb://127.0.0.1:27017/codesync
+ROOM_TOKEN_SECRET=replace-with-64-char-random-secret
+EXECUTOR_URL=http://127.0.0.1:4000
+EXECUTOR_TOKEN=replace-with-shared-random-secret
+```
+
+### 4. Build Sandbox Images *(Optional — Live Code Execution)*
 
 ```powershell
+# Windows PowerShell (with Docker Desktop running)
 cd executor
 .\build-sandboxes.ps1
 ```
 
-### Run Services Locally
+### 5. Start the Application
 
 ```bash
-# Terminal 1: Isolated Execution Worker (optional, requires Docker)
-cd executor && npm start
+# Terminal 1: Isolated Execution Worker (optional)
+cd executor && npm start       # http://127.0.0.1:4000
 
-# Terminal 2: Backend Server (http://localhost:3000)
-cd backend && npm start
+# Terminal 2: Backend Server (connects to MongoDB if running)
+cd backend && npm start        # http://localhost:3000
 
-# Terminal 3: Frontend Dev Server (http://localhost:5173)
-cd frontend && npm run dev
+# Terminal 3: Frontend Dev Server (HMR + proxy to :3000)
+cd frontend && npm run dev     # http://localhost:5173
 ```
 
-### Verification Commands
+Open **`http://localhost:5173`** (dev) or **`http://localhost:3000`** (production bundle served from `backend/public/`).
+
+### 6. Run Tests, Lint & Build
 
 ```bash
-cd backend && npm test       # 16 unit + security + WS integration tests
-cd frontend && npm test      # 14 helper, diagnostic & password-strength tests
-cd frontend && npm run lint  # ESLint (0 errors)
-cd frontend && npm run build # Vite production bundle
+cd backend && npm test         # 16 unit, security & WS integration tests
+cd frontend && npm test        # 14 helper, diagnostic & password-strength tests
+cd frontend && npm run lint    # ESLint (0 errors)
+cd frontend && npm run build   # Vite production bundle
 ```
 
 ---
 
-## 11. Project Structure
+## 📁 Project Structure
 
 ```text
 CodeSync-Cloud/
 ├── backend/
-│   ├── server.js               # Express 5 HTTP/WS gateway, auth middleware, SPA host
-│   ├── workspaces.js           # Private workspace service, scrypt, HMAC tokens, MongoDB store
+│   ├── server.js               # Express 5 HTTP/WS gateway, auth guards & static host
+│   ├── workspaces.js           # Private rooms, scrypt hashing, HMAC tokens & MongoDB store
 │   ├── voiceSignaling.js       # Room-isolated audio-only WebRTC signaling server
-│   ├── execution.js            # Validated, rate-limited proxy to isolated executor worker
-│   ├── public/                 # Pre-built production frontend bundle served at :3000
-│   └── test/server.test.js     # 16 automated unit & security integration tests
+│   ├── execution.js            # Validated, rate-limited proxy to executor worker
+│   ├── public/                 # Production SPA bundle served directly at :3000
+│   └── test/server.test.js     # 16 unit + security + WS integration tests
 ├── executor/
-│   ├── server.js               # Standalone Docker sandbox worker (:4000)
-│   ├── languages.js            # 7-language runtime definitions & resource caps
-│   ├── build-sandboxes.ps1     # Windows script to build 5 hardened runtime images
-│   ├── sandboxes/              # Non-root Dockerfiles (node-ts, python, java, c-cpp, go) + run.sh
-│   └── .env.example            # Executor environment variable template
+│   ├── server.js               # Isolated Docker sandbox HTTP worker (:4000)
+│   ├── languages.js            # JS/TS/Python/Java/C/C++/Go specs & limits
+│   ├── build-sandboxes.ps1     # Builds 5 hardened non-root runtime images
+│   ├── sandboxes/              # Dockerfiles + unified run.sh entrypoint
+│   └── .env.example            # Worker environment template
 ├── frontend/
-│   ├── src/App.jsx             # History routing, room token verification, Yjs lifecycle
-│   ├── src/components/         # Landing, Modals, Dashboard, Editor, Terminal, Voice, Security
+│   ├── src/App.jsx             # Routing, room token verification & Yjs lifecycle
+│   ├── src/components/         # Landing, Modals, Dashboard, Editor, Terminal, Voice, Lock
 │   ├── src/layouts/MainLayout.jsx
-│   ├── src/styles/             # global.css (Graphite Dark + Ivory Light) & landing.css
+│   ├── src/styles/             # global.css (Dark + Ivory Light) & landing.css
 │   └── src/utils/              # yjs.js, remoteCursors.js, voiceClient.js, storage.js, helpers.js
 ├── docs/
+│   ├── assets/                 # codesync-banner.svg & codesync-footer.svg
 │   ├── screenshots/            # 13 real live application screenshots
 │   ├── architecture/           # system-architecture.md
 │   └── guides/                 # installation.md, workspace-guide.md, collaboration-guide.md
 ├── Dockerfile                  # Hardened multi-stage image (non-root USER node)
 ├── docker-compose.yml          # Isolated app + executor internal network topology
-├── .env.example                # Root environment variable template
+├── .env.example                # Backend & frontend environment template
 ├── CHANGELOG.md                # Release history
-├── SECURITY_AUDIT.md           # Dependency CVE & control tracking
+├── SECURITY_AUDIT.md           # Dependency CVE & control tracker
 └── FEATURE_ROADMAP.md          # Planned roadmap phases
 ```
 
 ---
 
-## 12. Security
+## 🎉 Version 2.0 Changelog
 
-Only **implemented and verified** controls are listed below:
+- **UI & Landing Redesign:** Soft Lavender Glassmorphism & 3D Floating Hero with **Launch Workspace →** and **Join Workspace ↗** frosted-glass modal, plus full **Graphite Dark** and **Ivory Light** IDE themes.
+- **Private Workspace System:** MongoDB-backed password-protected rooms (`scrypt` + `timingSafeEqual`), brute-force lockout (`429`), signed HMAC tokens, post-creation Invite Modal (no password in URL), and owner **Lock** tab with instant `4001` revocation.
+- **Multiplayer Collaboration:** Character-level `Y.Text` CRDT sync, live named collaborator cursors & selection ranges, Follow Cursor mode, Team Chat, and audio-only WebRTC Voice Chat (fixed opaque floating panel rendering).
+- **Secure Code Execution:** Standalone `executor/` worker with 5 hardened non-root Docker images supporting 7 languages + 4-tab Terminal (`Terminal`, `Output`, `Problems`, `Debug Console`).
+- **Hardening & Fixes:** Fixed `Dockerfile` missing backend module copies (`execution.js`, `voiceSignaling.js`, `workspaces.js`), removed unsafe browser `eval()`, fixed Yjs seed-race bug, removed unused deps (`socket.io`, `y-socket.io`), and added 30 automated tests.
+- **Documentation & Assets:** Added custom animated SVGs, 13 live screenshots, structured `docs/` guides, and `executor/.env.example`.
 
-- **Password Hashing:** `crypto.scrypt` (`N=16384, r=8, p=1, keylen=64`) with per-workspace 16-byte random salt and `crypto.timingSafeEqual` verification.
-- **No Credential Exposure:** Passwords are never stored in plaintext, logged, returned in API responses, or placed in invitation URLs. `passwordHash` and `revokedUserIds` are stripped from responses.
-- **Brute-Force Protection:** `5` failed password attempts / `15 min` per `IP:roomId` (`429` + `Retry-After`).
-- **Zero-Trust WebSocket & API Authorization:** Yjs WS, Voice WS, and `POST /api/execute` verify HMAC-SHA256 room tokens (including `tokenVersion`, `revokedUserIds`, and `closed`) before granting access. Token presence is verified **before** workspace lookup to block room enumeration.
-- **Immediate Revocation:** Password resets, member removals, and workspace closures disconnect active Yjs and Voice sockets immediately (`4001`).
-- **Identity Binding:** Voice signaling and code execution bind strictly to token-verified `userId`/`username`.
-- **Execution Isolation:** Browser `eval()` is removed; untrusted code runs only inside `--network none --read-only --cap-drop ALL --user 65534:65534` containers spawned by the separate `executor/` worker.
-- **HTTP & WS Hardening:** `helmet`, `x-powered-by` disabled, explicit CORS & WS `Origin` allowlists, `256 KiB` JSON cap, `1 MiB` WS payload cap, malformed-frame disconnect (`1003`), idle room eviction.
-
-Remaining open items (HTTPS/`wss://` via ACM on AWS ALB, full user accounts, CSP tightening, residual upstream `monaco-editor` → `dompurify` advisory) are tracked honestly in [SECURITY_AUDIT.md](SECURITY_AUDIT.md).
+See the complete history in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-## 13. Version 2.0 Improvements
+## 🗺️ Future Roadmap
 
-- **Visual Redesign:** Soft Lavender Glassmorphism & 3D Floating Hero landing page (with `Launch Workspace →` and `Join Workspace ↗` frosted glass modal) plus fully refactored **Graphite Dark** and **Ivory Light** IDE themes.
-- **Private Workspace System:** MongoDB-backed password-protected rooms (`scrypt` + HMAC tokens), invite modal (no password in URL), owner security controls (`Lock` tab), and instant `4001` revocation.
-- **Multiplayer Collaboration:** Character-level `Y.Text` CRDT sync, live named collaborator cursors with selection ranges & overview-ruler markers, Follow Cursor mode, and room-isolated audio-only WebRTC Voice Chat.
-- **Secure Multi-Language Execution:** Dedicated two-service Docker execution architecture supporting JS, TS, Python, Java, C, C++, and Go + 4-tab Terminal (`Terminal`, `Output`, `Problems`, `Debug Console`).
-- **Bug Fixes & Hardening:** Fixed `Dockerfile` missing backend modules (`execution.js`, `voiceSignaling.js`, `workspaces.js`), fixed opaque background rendering in `VoiceChatPanel`, eliminated `eval()`, fixed Yjs seed-race bug, removed unused packages (`socket.io`, `y-socket.io`), and added 30 automated backend/frontend tests.
-- **Documentation & Visual Assets:** Added 13 live application screenshots, organized `docs/` architecture & guides, and synced `.env.example` templates.
-
----
-
-## 14. Future Roadmap
-
-Not yet implemented — tracked in [FEATURE_ROADMAP.md](FEATURE_ROADMAP.md):
-
-1. Full user accounts (email/password login, GitHub OAuth, Owner/Admin/Editor/Viewer RBAC).
-2. Persistent Yjs document snapshots, file version history, nested folders, and ZIP export.
-3. Live backend-proxied AI coding assistant (zero frontend API keys).
-4. GitHub repository import, branches, diffs, commits, and pull requests.
-5. Interactive container shell via `xterm.js` and SFU voice scaling (LiveKit/mediasoup).
-6. Production AWS deployment automation (Terraform, ACM HTTPS/`wss://`, Secrets Manager, CloudWatch, GitHub Actions CI/CD).
+- [x] Hardened WebSocket gateway (`Origin`, payload caps, idle room eviction) & zero browser `eval()`
+- [x] Password-protected private workspaces (MongoDB + `scrypt` + HMAC tokens + owner revocation)
+- [x] Character-level `Y.Text` sync, live named cursors & Follow Cursor mode
+- [x] Audio-only WebRTC voice chat with VAD speaking indicators
+- [x] Isolated 7-language Docker execution engine & 4-tab Terminal
+- [x] Graphite Dark & Ivory Light themes + Soft Lavender 3D Landing Page
+- [ ] Full email/password user accounts, GitHub OAuth & Org RBAC (Phase 3 / 8)
+- [ ] Persistent Yjs document snapshots, nested folders & ZIP export (Phase 2)
+- [ ] Live backend-proxied AI coding assistant (Phase 6)
+- [ ] GitHub repository clone, diff, commit & pull request workflow (Phase 7)
+- [ ] Interactive `xterm.js` PTY shell & SFU voice scaling (LiveKit)
+- [ ] Production AWS Terraform, ACM HTTPS/`wss://`, Secrets Manager & GitHub Actions CI/CD (Phase 9–10)
 
 ---
 
-## 15. Contribution Guidelines
+## 🤝 Contributing
 
-Contributions, bug reports, and documentation improvements are welcome:
+Contributions are welcome!
 
-1. Fork the repository and create a descriptive feature branch (`feat/...` or `fix/...`).
-2. Keep changes scoped and never commit `.env` files, secrets, or `node_modules`.
-3. Run all checks before opening a Pull Request:
-   ```bash
-   cd backend && npm test
-   cd ../frontend && npm test && npm run lint && npm run build
-   ```
-4. Update relevant docs in `docs/` or `CHANGELOG.md` if behavior changes.
-5. Submit a Pull Request clearly describing the change and test results.
+1. **Fork** this repository on GitHub.
+2. **Clone** your fork: `git clone https://github.com/<your-username>/CodeSync-Cloud.git`
+3. **Create a branch**: `git checkout -b feat/your-feature-name`
+4. **Make changes** and verify checks pass (`npm test`, `npm run lint`, `npm run build`).
+5. **Commit & push**, then open a **Pull Request** describing your changes and test results.
+
+Please never commit `.env` files, secrets, or `node_modules`.
 
 ---
 
-## 16. Author
+## 👨‍💻 Author
 
-**Vikas Kumar**
+<div align="center">
 
-- GitHub: [https://github.com/vikaskumar098](https://github.com/vikaskumar098)
-- LinkedIn: [https://www.linkedin.com/in/vikas0905/](https://www.linkedin.com/in/vikas0905/)
+### **Vikas Kumar**
+
+Full Stack & Cloud Developer — Builder of **CodeSync-Cloud**
+
+<a href="https://github.com/vikaskumar098">
+  <img src="https://img.shields.io/badge/GitHub-vikaskumar098-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+</a>
+&nbsp;
+<a href="https://www.linkedin.com/in/vikas0905/">
+  <img src="https://img.shields.io/badge/LinkedIn-vikas0905-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+</a>
+
+</div>
 
 ---
 
-## 17. Project Conclusion
+<div align="center">
 
-CodeSync-Cloud v2.0 transforms a basic collaborative editor prototype into a cohesive, security-conscious cloud IDE combining real-time CRDT editing, live collaborator cursors, audio-only voice chat, password-protected private workspaces, and isolated multi-language Docker execution—while keeping an honest, practical roadmap toward full cloud-native production scale.
+<!-- Custom Animated Footer Wave SVG -->
+<img src="docs/assets/codesync-footer.svg" alt="CodeSync-Cloud Footer" width="100%" />
+
+</div>
